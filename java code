@@ -1,0 +1,273 @@
+
+package bankmanagement;
+package bankmanagement;
+
+public interface Transactionable {
+
+}
+public interface Transactionable {
+    void deposit(double amount);
+    void withdraw(double amount);
+}
+package bankmanagement;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class LoginFrame extends JFrame implements ActionListener {
+
+    JTextField userField;
+    JPasswordField passField;
+    JButton loginBtn;
+
+    public LoginFrame() {
+
+        setTitle("Bank Login");
+        setSize(400,300);
+        setLayout(null);
+
+        JLabel title =
+            new JLabel("BANK MANAGEMENT SYSTEM");
+        title.setBounds(70,20,250,30);
+        title.setFont(new Font("Arial",Font.BOLD,18));
+
+        add(title);
+
+        JLabel user = new JLabel("Username");
+        user.setBounds(50,80,100,25);
+        add(user);
+
+        userField = new JTextField();
+        userField.setBounds(150,80,150,25);
+        add(userField);
+
+        JLabel pass = new JLabel("Password");
+        pass.setBounds(50,120,100,25);
+        add(pass);
+
+        passField = new JPasswordField();
+        passField.setBounds(150,120,150,25);
+        add(passField);
+
+        loginBtn = new JButton("LOGIN");
+        loginBtn.setBackground(Color.GREEN);
+        loginBtn.setBounds(130,180,120,35);
+        loginBtn.addActionListener(this);
+        add(loginBtn);
+
+        setVisible(true);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+
+        if(userField.getText().equals("admin")
+                && String.valueOf(passField.getPassword())
+                .equals("1234")) {
+
+            new Dashboard();
+            dispose();
+        }
+        else {
+            JOptionPane.showMessageDialog(this,
+                    "Invalid Login");
+        }
+    }
+
+    public static void main(String[] args) {
+        new LoginFrame();
+    }
+}
+package bankmanagement;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class Dashboard extends JFrame implements ActionListener {
+
+    BankAccount account = new BankAccount();
+
+    JButton createBtn, depositBtn, withdrawBtn,
+            balanceBtn, detailsBtn, exitBtn;
+
+    public Dashboard() {
+
+        setTitle("PaySphere Banking");
+        setSize(700, 500);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        JPanel panel = new JPanel() {
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+
+                Graphics2D g2 = (Graphics2D) g;
+
+                GradientPaint gp = new GradientPaint(
+                        0, 0,
+                        new Color(8, 20, 50),
+                        0, getHeight(),
+                        new Color(18, 45, 95));
+
+                g2.setPaint(gp);
+                g2.fillRect(0, 0, getWidth(), getHeight());
+            }
+        };
+
+        panel.setLayout(null);
+        setContentPane(panel);
+
+        // Top Golden Bar
+        JLabel header = new JLabel(
+                "PaySphere: Banking Beyond Boundaries",
+                SwingConstants.CENTER);
+
+        header.setBounds(40, 20, 600, 35);
+        header.setOpaque(true);
+        header.setBackground(new Color(220, 190, 120));
+        header.setForeground(Color.BLACK);
+        header.setFont(new Font("Arial", Font.BOLD, 22));
+        panel.add(header);
+
+        // Subtitle
+        JLabel subtitle = new JLabel(
+                "Your World, Your Wallet",
+                SwingConstants.CENTER);
+
+        subtitle.setBounds(170, 75, 350, 30);
+        subtitle.setForeground(new Color(230, 220, 180));
+        subtitle.setFont(new Font("Arial", Font.BOLD, 24));
+        panel.add(subtitle);
+
+        // Welcome
+        JLabel welcome = new JLabel(
+                "WELCOME MEHWISH",
+                SwingConstants.CENTER);
+
+        welcome.setBounds(190, 115, 300, 30);
+        welcome.setForeground(Color.WHITE);
+        welcome.setFont(new Font("Arial", Font.BOLD, 22));
+        panel.add(welcome);
+
+        // Buttons
+        createBtn = createButton("CREATE ACCOUNT");
+        depositBtn = createButton("DEPOSIT MONEY");
+        withdrawBtn = createButton("WITHDRAW MONEY");
+        balanceBtn = createButton("CHECK BALANCE");
+        detailsBtn = createButton("ACCOUNT DETAILS");
+        exitBtn = createButton("EXIT");
+
+        createBtn.setBounds(100, 180, 180, 45);
+        depositBtn.setBounds(370, 180, 180, 45);
+
+        withdrawBtn.setBounds(100, 245, 180, 45);
+        balanceBtn.setBounds(370, 245, 180, 45);
+
+        detailsBtn.setBounds(100, 310, 180, 45);
+        exitBtn.setBounds(370, 310, 180, 45);
+
+        panel.add(createBtn);
+        panel.add(depositBtn);
+        panel.add(withdrawBtn);
+        panel.add(balanceBtn);
+        panel.add(detailsBtn);
+        panel.add(exitBtn);
+
+        createBtn.addActionListener(this);
+        depositBtn.addActionListener(this);
+        withdrawBtn.addActionListener(this);
+        balanceBtn.addActionListener(this);
+        detailsBtn.addActionListener(this);
+        exitBtn.addActionListener(this);
+
+        setVisible(true);
+    }
+
+    private JButton createButton(String text) {
+
+        JButton btn = new JButton(text);
+
+        btn.setFont(new Font("Arial", Font.BOLD, 14));
+        btn.setForeground(Color.WHITE);
+
+        btn.setBackground(new Color(40, 50, 80));
+
+        btn.setBorder(BorderFactory.createLineBorder(
+                new Color(180, 180, 180), 2));
+
+        btn.setFocusPainted(false);
+
+        return btn;
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if (e.getSource() == createBtn) {
+
+            String name =
+                    JOptionPane.showInputDialog("Enter Name");
+
+            int acc =
+                    Integer.parseInt(
+                            JOptionPane.showInputDialog(
+                                    "Account Number"));
+
+            double bal =
+                    Double.parseDouble(
+                            JOptionPane.showInputDialog(
+                                    "Initial Balance"));
+
+            account.createAccount(name, acc, bal);
+
+            JOptionPane.showMessageDialog(this,
+                    "Account Created Successfully");
+        }
+
+        if (e.getSource() == depositBtn) {
+
+            double amt =
+                    Double.parseDouble(
+                            JOptionPane.showInputDialog(
+                                    "Amount"));
+
+            account.deposit(amt);
+
+            JOptionPane.showMessageDialog(this,
+                    "Deposit Successful");
+        }
+
+        if (e.getSource() == withdrawBtn) {
+
+            double amt =
+                    Double.parseDouble(
+                            JOptionPane.showInputDialog(
+                                    "Amount"));
+
+            account.withdraw(amt);
+
+            JOptionPane.showMessageDialog(this,
+                    "Withdrawal Successful");
+        }
+
+        if (e.getSource() == balanceBtn) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Balance = Rs. "
+                            + account.getBalance());
+        }
+
+        if (e.getSource() == detailsBtn) {
+
+            JOptionPane.showMessageDialog(this,
+                    account.getDetails());
+        }
+
+        if (e.getSource() == exitBtn) {
+
+            System.exit(0);
+        }
+    }
+}
