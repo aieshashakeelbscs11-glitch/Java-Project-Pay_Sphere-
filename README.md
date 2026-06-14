@@ -1,1 +1,20 @@
-PaySphere Banking System is a Java Swing-based desktop application developed to manage basic banking operations efficiently. The system provides a secure login mechanism that allows authorized users to access banking services. It enables users to create bank accounts, deposit money, withdraw money, check account balances, and view account details through an interactive graphical user interface. The application is built using Java Swing and event-driven programming techniques. It implements Object-Oriented Programming concepts such as Encapsulation, Abstraction, and Interfaces to ensure a structured and maintainable design. The Transactionable interface defines banking transaction operations, while the dashboard provides easy access to all banking functions. Overall, PaySphere Banking System offers a simple, secure, and user-friendly solution for managing customer banking activities while demonstrating practical Java GUI and OOP implementation.
+# Java
+
+This repository contains Java projects and source code developed for learning, practice, and implementation of programming concepts using Java.
+
+## About
+
+The purpose of this repository is to demonstrate problem-solving skills, object-oriented programming concepts, and Java application development. The projects included are simple, clean, and beginner-friendly.
+
+## Features
+
+- Clean and readable code
+- Object-Oriented Programming concepts
+- Beginner-friendly structure
+- Easy to run and modify
+
+## Technologies Used
+
+- Java
+- JDK 8+
+- Eclipse IDE
